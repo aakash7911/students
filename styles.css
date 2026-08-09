@@ -285,28 +285,49 @@ body {
     flex-grow: 1;
 }
 
-.pdf-meta {
+.pdf-actions {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.9rem;
-    color: var(--text-light);
+    gap: 12px;
     border-top: 1px solid rgba(0, 0, 0, 0.05);
     padding-top: 16px;
     margin-top: auto;
 }
 
-.read-more {
-    font-weight: 600;
-    color: var(--accent-color);
+.action-btn {
     display: flex;
     align-items: center;
-    gap: 4px;
-    transition: gap var(--transition-fast);
+    justify-content: center;
+    gap: 6px;
+    flex: 1;
+    padding: 8px 0;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-fast);
 }
 
-.pdf-card:hover .read-more {
-    gap: 8px;
+.view-btn {
+    color: var(--accent-color);
+    background: var(--bg-tertiary);
+}
+
+.view-btn:hover {
+    background: var(--accent-light);
+    color: var(--accent-hover);
+}
+
+.download-btn {
+    color: white;
+    background: var(--accent-color);
+}
+
+.download-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
 }
 
 /* Footer & Policy */

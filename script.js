@@ -81,22 +81,27 @@ document.addEventListener('DOMContentLoaded', () => {
         const filteredData = filter === "All" ? pdfData : pdfData.filter(p => p.category === filter);
         
         filteredData.forEach((pdf, index) => {
-            const card = document.createElement('a');
-            card.href = pdf.file;
-            card.target = "_blank";
+            const card = document.createElement('div');
             card.className = 'pdf-card';
             
             // Add slight animation delay for cascaded entrance
             card.style.animationDelay = `${index * 0.05}s`;
 
+            // For mobile view it's safer to use Google Docs Viewer, or fallback to standard target="_blank".
+            // Since these are local files currently, we'll use standard target="_blank" and download.
             card.innerHTML = `
                 <div class="pdf-icon">
                     ${svgIcon}
                 </div>
                 <div class="pdf-category">${pdf.category}</div>
                 <h3 class="pdf-title">${pdf.title}</h3>
-                <div class="pdf-meta">
-                    <span class="read-more">Read PDF <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+                <div class="pdf-actions">
+                    <a href="${pdf.file}" target="_blank" class="action-btn view-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> View
+                    </a>
+                    <a href="${pdf.file}" download class="action-btn download-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Download
+                    </a>
                 </div>
             `;
             grid.appendChild(card);
